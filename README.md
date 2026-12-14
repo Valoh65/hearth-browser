@@ -47,6 +47,10 @@ The underlying Chromium engine may also use your system's DNS, proxy and certifi
 - Ad blocking is weaker than uBlock Origin
 - Pop-ups open as tabs; there is no separate pop-up blocker yet
 
+## Install on Windows
+
+Download the installer from [Releases](https://github.com/Valoh65/hearth-browser/releases). It is an early test version, unsigned, and does not update itself.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org/) 22 or newer.

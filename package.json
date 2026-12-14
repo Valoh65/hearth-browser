@@ -31,7 +31,8 @@
     "icon": "src/icon.png",
     "nsis": {
       "createDesktopShortcut": false,
-      "shortcutName": "Hearth"
+      "shortcutName": "Hearth",
+      "artifactName": "Hearth-Setup-${version}.${ext}"
     }
   },
   "devDependencies": {

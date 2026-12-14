@@ -1,0 +1,27 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Publish the installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum Hearth-Setup-*.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" Hearth-Setup-*.exe SHA256SUMS.txt \
+            --prerelease --title "Hearth ${GITHUB_REF_NAME#v} (early test version)" \
+            --notes-file ../.github/release-notes.md
