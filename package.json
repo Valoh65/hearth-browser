@@ -1,0 +1,44 @@
+{
+  "name": "hearth-browser",
+  "productName": "Hearth",
+  "version": "0.1.0",
+  "description": "A small desktop browser that keeps your data on your computer and asks before doing anything.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Hearth contributors",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "org.hearthbrowser.app",
+    "files": [
+      "src/**/*",
+      "LICENSE"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Network"
+    },
+    "icon": "src/icon.png",
+    "nsis": {
+      "createDesktopShortcut": false,
+      "shortcutName": "Hearth"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3"
+  }
+}
